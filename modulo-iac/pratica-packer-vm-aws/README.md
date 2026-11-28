@@ -76,7 +76,7 @@ pratica-packer-vm-aws/
 Todos os comandos são executados **dentro do Ubuntu (WSL 2)**, a partir da raiz do repositório:
 
 ```bash
-cd modulo-terraform/pratica-packer-vm-aws
+cd modulo-iac/pratica-packer-vm-aws
 mkdir -p evidencias
 ```
 

@@ -14,7 +14,7 @@ aponti-devops
 ├── modulo-docker/             # Práticas de conteinerização e orquestração Docker
 ├── modulo-kubernetes/         # Práticas de orquestração com Kubernetes e Minikube
 ├── modulo-devsecops/          # Resoluções práticas, scripts de segurança e documentação
-├── modulo-terraform/          # Infraestrutura como código (Terraform) e VMs (AWS)
+├── modulo-iac/                # Infraestrutura como código (Terraform, Packer, Ansible) e VMs (AWS)
 ├── modulo-observabilidade/    # Monitoramento, logs centralizados e análise de eventos
 ├── labs/                      # Laboratórios práticos e exercícios de fixação
 └── material-de-estudo/        # Slides, apostilas e enunciados divididos por módulos
