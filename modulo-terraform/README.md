@@ -32,5 +32,6 @@ Este módulo contém as implementações práticas, automações e documentaçõ
 | :---: | --- | --- | ---: |
 | **01** | **[Provisionamento de VM DevOps Lab](./pratica-terraform-vm/README.md)** | Provisionamento de instância **EC2** Ubuntu com **Docker** e **Nginx** via **Cloud-Init**. | ✅ Concluído |
 | **02** | **[Infraestrutura Imutável com Packer e Ansible](./pratica-packer-ansible/README.md)** | Construção automatizada de imagem Docker a partir do **Ubuntu**, com **Apache** configurado via **Ansible** e página HTML personalizada, sem serviços de nuvem. | ✅ Concluído |
+| **03** | **[Imagem de Máquina Virtual na AWS com Packer e Ansible](./pratica-packer-vm-aws/README.md)** | Construção de AMI na **AWS** a partir do **Ubuntu**, com **Apache** configurado via **Ansible**, criação de instância EC2 a partir da imagem e validação da página HTML. | ✅ Concluído |
 
 <!-- Novas atividades práticas serão adicionadas neste índice conforme o avanço do curso -->
