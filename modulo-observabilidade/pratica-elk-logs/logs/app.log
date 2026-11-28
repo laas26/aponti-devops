@@ -1,0 +1,35 @@
+2026-11-08 09:00:01 INFO  [web] GET /index.html 200 18ms client=10.0.0.15
+2026-11-08 09:00:04 INFO  [web] GET /produtos 200 42ms client=10.0.0.15
+2026-11-08 09:00:09 INFO  [web] GET /carrinho 200 37ms client=10.0.0.18
+2026-11-08 09:00:12 WARNING [auth] POST /login 401 55ms client=10.0.0.22 user=guest
+2026-11-08 09:00:15 INFO  [web] GET /produtos/42 200 29ms client=10.0.0.18
+2026-11-08 09:00:21 ERROR [db] GET /produtos 500 812ms client=10.0.0.31 erro="timeout ao conectar no banco"
+2026-11-08 09:00:24 INFO  [web] GET /health 200 4ms client=10.0.0.10
+2026-11-08 09:00:31 WARNING [web] GET /produtos/99 404 21ms client=10.0.0.27
+2026-11-08 09:00:36 INFO  [checkout] POST /pedido 201 143ms client=10.0.0.18 user=cliente_4821
+2026-11-08 09:00:42 INFO  [web] GET /produtos 200 38ms client=10.0.0.44
+2026-11-08 09:00:49 ERROR [payment] POST /pagamento 502 1204ms client=10.0.0.18 user=cliente_4821 erro="gateway de pagamento indisponivel"
+2026-11-08 09:00:53 INFO  [web] GET /index.html 200 16ms client=10.0.0.44
+2026-11-08 09:01:02 WARNING [auth] POST /login 401 61ms client=10.0.0.52 user=desconhecido
+2026-11-08 09:01:07 INFO  [web] GET /carrinho 200 33ms client=10.0.0.44
+2026-11-08 09:01:12 INFO  [web] GET /produtos/42 200 27ms client=10.0.0.52
+2026-11-08 09:01:18 ERROR [db] GET /carrinho 500 935ms client=10.0.0.44 erro="connection refused no pool de conexoes"
+2026-11-08 09:01:23 INFO  [web] GET /health 200 3ms client=10.0.0.10
+2026-11-08 09:01:29 INFO  [web] GET /produtos 200 45ms client=10.0.0.61
+2026-11-08 09:01:35 WARNING [checkout] POST /pedido 409 88ms client=10.0.0.61 user=cliente_7732
+2026-11-08 09:01:41 INFO  [web] GET /index.html 200 15ms client=10.0.0.61
+2026-11-08 09:01:47 ERROR [payment] POST /pagamento 504 1502ms client=10.0.0.61 user=cliente_7732 erro="timeout na resposta do gateway"
+2026-11-08 09:01:52 INFO  [web] GET /produtos/42 200 31ms client=10.0.0.70
+2026-11-08 09:01:58 INFO  [web] GET /carrinho 200 39ms client=10.0.0.70
+2026-11-08 09:02:03 WARNING [web] GET /produtos/99 404 19ms client=10.0.0.70
+2026-11-08 09:02:09 INFO  [checkout] POST /pedido 201 156ms client=10.0.0.70 user=cliente_1180
+2026-11-08 09:02:15 INFO  [web] GET /health 200 4ms client=10.0.0.10
+2026-11-08 09:02:21 ERROR [db] GET /produtos 500 1024ms client=10.0.0.81 erro="timeout ao conectar no banco"
+2026-11-08 09:02:27 INFO  [web] GET /index.html 200 17ms client=10.0.0.81
+2026-11-08 09:02:33 INFO  [web] GET /produtos 200 41ms client=10.0.0.81
+2026-11-08 09:02:39 WARNING [auth] POST /login 401 58ms client=10.0.0.93 user=guest
+2026-11-08 09:02:45 INFO  [web] GET /carrinho 200 36ms client=10.0.0.93
+2026-11-08 09:02:51 INFO  [web] GET /produtos/42 200 28ms client=10.0.0.93
+2026-11-08 09:02:58 INFO  [checkout] POST /pedido 201 149ms client=10.0.0.93 user=cliente_4821
+2026-11-08 09:03:04 ERROR [payment] POST /pagamento 502 1187ms client=10.0.0.93 user=cliente_4821 erro="gateway de pagamento indisponivel"
+2026-11-08 09:03:10 INFO  [web] GET /health 200 3ms client=10.0.0.10

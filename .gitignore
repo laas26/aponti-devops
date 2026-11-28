@@ -32,3 +32,5 @@ override.tf.json
 
 # Logs gerais
 *.log
+# Exceção: log de exemplo usado na prática de observabilidade (versionado de propósito)
+!modulo-observabilidade/pratica-elk-logs/logs/app.log

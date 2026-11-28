@@ -8,3 +8,7 @@ docker/config/wazuh_indexer_ssl_certs/
 # Dados e volumes locais do indexer
 data/
 volumes/
+
+# Credenciais locais (o repositorio versiona apenas os arquivos .example)
+.env
+docker/config/wazuh_dashboard/wazuh.yml
