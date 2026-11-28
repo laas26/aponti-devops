@@ -1,0 +1,10 @@
+# Certificados e chaves gerados localmente (nunca versionar chaves privadas)
+docker/config/wazuh_indexer_ssl_certs/
+*.pem
+*.key
+*.p12
+*.crt
+
+# Dados e volumes locais do indexer
+data/
+volumes/
