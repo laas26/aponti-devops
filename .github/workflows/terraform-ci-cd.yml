@@ -8,13 +8,13 @@ on:
       - main
     # Filtro para executar apenas se houver alterações nestes arquivos/pastas
     paths:
-      - 'modulo-terraform/**'
+      - 'modulo-iac/**'
       - '.github/workflows/terraform-ci-cd.yml'
   pull_request:
     branches:
       - main
     paths:
-      - 'modulo-terraform/**'
+      - 'modulo-iac/**'
       - '.github/workflows/terraform-ci-cd.yml'
   # Permite acionar a pipeline manualmente pela interface do GitHub
   workflow_dispatch:
@@ -37,7 +37,7 @@ jobs:
     # Todas as etapas `run` são executadas dentro do diretório da atividade
     defaults:
       run:
-        working-directory: ./modulo-terraform/pratica-terraform-vm
+        working-directory: ./modulo-iac/pratica-terraform-vm
 
     steps:
       # Baixa o código-fonte do repositório para o runner

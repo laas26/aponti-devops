@@ -15,7 +15,7 @@ O IP público gerado é exibido no output `public_ip`.
 ## 📁 Estrutura
 
 ```text
-modulo-terraform/
+modulo-iac/
 └── pratica-terraform-vm/   # Atividade de provisionamento da VM
     ├── user-data.yaml   # Cloud-Init para hostname, pacotes, Docker e Nginx
     ├── main.tf          # Configuração do Terraform (provedor AWS e recurso EC2)
@@ -30,7 +30,7 @@ Pré-requisitos: [Terraform](https://developer.hashicorp.com/terraform/downloads
 
 ```bash
 # 1. Entra no diretório da atividade
-cd modulo-terraform/pratica-terraform-vm
+cd modulo-iac/pratica-terraform-vm
 
 # 2. Inicializa o backend/provedor
 terraform init
@@ -64,6 +64,6 @@ export AWS_SECRET_ACCESS_KEY=<SEU_SEGREDO>
 
 ## 🤖 CI/CD
 
-O workflow em `.github/workflows/terraform-ci-cd.yml` executa automaticamente `fmt`, `validate` e `plan` no diretório `modulo-terraform/pratica-terraform-vm` sempre que há alterações nessa pasta.
+O workflow em `.github/workflows/terraform-ci-cd.yml` executa automaticamente `fmt`, `validate` e `plan` no diretório `modulo-iac/pratica-terraform-vm` sempre que há alterações nessa pasta.
 
 > **Observação:** O workflow pode falhar com o erro `No valid credential sources found` se as secrets `AWS_ACCESS_KEY_ID` e `AWS_SECRET_ACCESS_KEY` não estiverem configuradas no repositório. Para que o `terraform plan` prossiga, configure as secrets em **Settings → Secrets and variables → Actions**.

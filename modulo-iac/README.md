@@ -1,4 +1,4 @@
-# Módulo Terraform
+# Módulo de Infraestrutura como Código (IaC)
 
 Este módulo contém as implementações práticas, automações e documentações referentes ao aprendizado de **Terraform, Packer, Ansible, Infraestrutura como Código (IaC), Infraestrutura Imutável e Provisionamento de Ambientes na AWS**.
 
