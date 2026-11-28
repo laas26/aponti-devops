@@ -62,7 +62,8 @@ pratica-packer-vm-aws/
 ## 🧰 Pré-requisitos
 
 - Windows com **WSL 2** e distribuição **Ubuntu** instalada.
-- **Packer** na versão atual (1.16.2 ou mais nova) e **Ansible** instalados no Ubuntu.
+- **Packer** na versão atual (1.16.2 ou mais nova) instalado no Ubuntu.
+- **Ansible** no Ubuntu apenas para conferir a sintaxe do playbook; o Packer instala o Ansible dentro da instância de build.
 - **AWS CLI** instalado no Ubuntu.
 - Conta AWS com credencial de acesso configurada no WSL.
 
@@ -85,9 +86,10 @@ Confirme as ferramentas:
 
 ```bash
 packer version
-ansible --version
 aws --version
 ```
+
+> O Ansible no host é opcional e serve apenas para o `ansible-playbook --syntax-check` do Passo 2. Durante o build, o provisioner instala o Ansible na instância temporária da AWS.
 
 Se o Packer ainda for a versão antiga do pacote do Ubuntu (v1.0.0), reinstale o binário oficial como feito na atividade anterior e confirme com `packer version`.
 
@@ -257,20 +259,6 @@ Por fim, apague a chave de acesso criada no IAM, no console AWS.
 ---
 
 ## 📸 Evidências
-
-| Evidência | Arquivo sugerido |
-| :--- | :--- |
-| Template validado pelo Packer | `01-template-validado.png` |
-| Build concluído com a AMI criada | `02-build-packer.png` |
-| Imagem disponível na AWS | `03-imagem-aws.png` |
-| Instância executando a imagem | `04-instancia-aws.png` |
-| Página HTML personalizada no ar | `05-apache-funcionando.png` |
-
-Salve as capturas na pasta:
-
-```text
-modulo-terraform/pratica-packer-vm-aws/evidencias/
-```
 
 <details>
 <summary>Clique para visualizar as capturas de tela</summary>
