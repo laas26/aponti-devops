@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar Código do Repositório
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Executar Semgrep
         uses: returntocorp/semgrep-action@v1
@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar Código do Repositório
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Executar Trivy Scanner
         uses: aquasecurity/trivy-action@master
@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar Código do Repositório
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Subir Aplicação Localmente
         run: |
