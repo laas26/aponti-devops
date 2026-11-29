@@ -22,39 +22,39 @@ A porta **9201** foi usada no host porque a porta 9200 já estava ocupada por ou
 - Ubuntu 24.04 em WSL2 com `openssh-server` e `wazuh-agent` 4.14.10.
 - Espaço em disco: o stack Wazuh ocupa alguns GB de imagens e volumes. O `docker_data.vhdx` do Docker Desktop **cresce e não encolhe sozinho** ao remover containers.
 
-## 🚀 Como reproduzir
+## 🚀 Passo a Passo da Prática
 
-Antes de subir o stack, prepare as credenciais locais. O repositório versiona apenas os modelos (`.env.example` e `wazuh.yml.example`); os arquivos reais ficam ignorados pelo Git:
+As credenciais locais foram preparadas antes de subir o stack. O repositório versiona apenas os modelos (`.env.example` e `wazuh.yml.example`); os arquivos reais ficaram ignorados pelo Git:
 
 ```bash
 cp .env.example .env
 cp docker/config/wazuh_dashboard/wazuh.yml.example docker/config/wazuh_dashboard/wazuh.yml
 ```
 
-Preencha o `.env` com as credenciais de demonstração do Wazuh e use os mesmos valores de `API_USERNAME` e `API_PASSWORD` no `wazuh.yml`. Não use credenciais reais.
+O `.env` recebeu as credenciais de demonstração do Wazuh, com os mesmos valores de `API_USERNAME` e `API_PASSWORD` replicados no `wazuh.yml`. Nenhuma credencial real foi utilizada.
 
 ```bash
-# 1) Gerar certificados dos componentes
+# 1) Certificados dos componentes gerados com:
 docker compose -f docker/generate-indexer-certs.yml run --rm generator
 
-# 2) Subir o stack (o compose fica em docker/, por isso o --env-file explicito)
+# 2) Stack iniciado (o compose fica em docker/, por isso o --env-file explícito):
 docker compose --env-file .env -f docker/docker-compose.yml up -d
 docker compose --env-file .env -f docker/docker-compose.yml ps
 ```
 
-Acesse `https://localhost:443` com `DASHBOARD_USERNAME` / `DASHBOARD_PASSWORD` definidos no `.env`. O aviso de certificado autoassinado é esperado nesse tipo de instalação. Para qualquer uso real, troque também os hashes em `docker/config/wazuh_indexer/internal_users.yml`.
+O dashboard foi acessado em `https://localhost:443` com `DASHBOARD_USERNAME` / `DASHBOARD_PASSWORD` definidos no `.env`. O aviso de certificado autoassinado apareceu, comportamento comum nesse tipo de instalação.
 
-No agente Ubuntu, configure `<localfile>` para `/var/log/auth.log` com `<log_format>syslog</log_format>` em `/var/ossec/etc/ossec.conf`, reinicie o `wazuh-agent` e confirme o status `Active` em **Agents → Manage Agents**.
+No agente Ubuntu, o bloco `<localfile>` foi configurado para `/var/log/auth.log` com `<log_format>syslog</log_format>` em `/var/ossec/etc/ossec.conf`. O `wazuh-agent` foi reiniciado e o status `Active` confirmado em **Agents → Manage Agents**.
 
-Para gerar os eventos de teste (apenas contra `127.0.0.1`):
+Os eventos de teste foram gerados apenas contra `127.0.0.1`:
 
 ```bash
 bash gerar-eventos.sh
 ```
 
-Para investigar: **Threat Hunting → Events**, período `Today`, filtro `rule.id:5710`.
+A investigação foi feita em **Threat Hunting → Events**, período `Today`, com filtro `rule.id:5710`.
 
-Para encerrar e liberar os volumes do indexer:
+O encerramento, com liberação dos volumes do indexer, foi realizado com:
 
 ```bash
 docker compose --env-file .env -f docker/docker-compose.yml down -v
@@ -80,9 +80,9 @@ docker compose --env-file .env -f docker/docker-compose.yml down -v
 | Tipo de evento | Usuário | Regra | Severidade | Descrição |
 | :--- | :--- | :---: | :---: | :--- |
 | Usuário inexistente | usuario_inexistente | 5710 | 5 | Attempt to login using a non-existent user |
-| Senha incorreta | labuser | não destacada na captura | não informada | sshd: authentication failed |
-| Força bruta | labuser | não destacada na captura | não informada | sshd: brute force trying to get access to the system |
-| Login legítimo | labuser | não destacada na captura | não informada | Accepted password for labuser |
+| Senha incorreta | labuser | não destacada na evidência | não informada | sshd: authentication failed |
+| Força bruta | labuser | não destacada na evidência | não informada | sshd: brute force trying to get access to the system |
+| Login legítimo | labuser | não destacada na evidência | não informada | Accepted password for labuser |
 
 ## 💡 O que esta prática exercitou
 
