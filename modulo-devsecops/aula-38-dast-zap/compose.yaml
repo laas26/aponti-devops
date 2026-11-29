@@ -1,0 +1,23 @@
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: aula38-juice-shop
+    ports:
+      - "3000:3000"
+    networks:
+      - aula38
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    container_name: aula38-zap
+    profiles:
+      - scan
+    working_dir: /zap/wrk
+    volumes:
+      - ./reports:/zap/wrk
+    networks:
+      - aula38
+
+networks:
+  aula38:
+    driver: bridge
