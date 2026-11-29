@@ -1,0 +1,6 @@
+# Receptor padrao: nesta pratica nao ha notificacao externa.
+route:
+  receiver: "default"
+
+receivers:
+  - name: "default"
