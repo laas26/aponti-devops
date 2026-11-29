@@ -17,7 +17,7 @@ Este módulo reúne as práticas, automações e documentações referentes ao a
 
 ## 🛠️ Tecnologias e Ferramentas
 
-- **Elastic Stack (ELK)**: Elasticsearch, Logstash e Kibana
+- **Elastic Stack (ELK)**: Elasticsearch, Logstash, Filebeat e Kibana
 - **Wazuh**: Manager, Indexer, Dashboard e Agent (detecção e análise de alertas)
 - **Prometheus e Alertmanager**: coleta de métricas, PromQL e gerenciamento de alertas
 - **Windows Exporter**: exposição de métricas do Windows
@@ -35,6 +35,7 @@ Este módulo reúne as práticas, automações e documentações referentes ao a
 | **01** | **[Gerenciamento Centralizado de Logs com Elastic Stack (ELK)](./pratica-elk-logs/README.md)** | Ingestão de log de aplicação web pelo **Logstash**, indexação no **Elasticsearch** e análise no **Kibana**, com visualizações por nível de severidade. | ✅ Concluído |
 | **02** | **[Monitoramento SIEM com Wazuh](./pratica-siem-wazuh/README.md)** | Agente Wazuh em WSL2 coletando logs de autenticação SSH, regras de detecção e análise de alertas no **Threat Hunting**. | ✅ Concluído |
 | **03** | **[Monitoramento de CPU com Prometheus e Alertmanager](./pratica-prometheus-alertmanager/README.md)** | **Windows Exporter** coletando métricas de CPU, consultas **PromQL**, regra `HighCPUUsage` e alerta recebido no **Alertmanager**. | ✅ Concluído |
+| **04** | **[Centralização e Análise de Logs com Filebeat](./aula-37-logs/README.md)** | Logs de acesso do **Nginx** coletados pelo **Filebeat**, indexados no **Elasticsearch** e consultados no **Discover** do **Kibana**. | ✅ Concluído |
 
 <!-- Novas atividades práticas serão adicionadas neste índice conforme o avanço do curso -->
 
